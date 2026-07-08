@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/colors.dart';
-import '../../core/constants/text_styles.dart';
+import '../../core/constants/dimensions.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../widgets/common/primary_button.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -19,9 +19,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _phoneController = TextEditingController();
 
   static const List<_CountryCodeItem> _countryCodes = [
-    _CountryCodeItem(code: '+1'),
-    _CountryCodeItem(code: '+44'),
-    _CountryCodeItem(code: '+91'),
+    _CountryCodeItem(flag: '🇺🇸', code: '+1'),
+    _CountryCodeItem(flag: '🇬🇧', code: '+44'),
+    _CountryCodeItem(flag: '🇮🇳', code: '+91'),
   ];
 
   _CountryCodeItem _selectedCountryCode = _countryCodes.first;
@@ -86,32 +86,32 @@ class _LoginScreenState extends State<LoginScreen> {
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const _BloomWordMark(width: 150),
-                    const SizedBox(height: 32),
+                    SizedBox(height: AppDimensions.space3XL),
                     Text(
                       'Welcome back',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.cormorantGaramond(
-                        fontSize: 42,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF221A1B),
-                        height: 1.05,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                        height: 1.15,
                       ),
                     ),
                     const SizedBox(height: 14),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: EdgeInsets.symmetric(horizontal: AppDimensions.spaceXL),
                       child: Text(
                         'Hand-picked freshness, delivered to your door.',
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.cormorantGaramond(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF6F5E60),
+                        style: GoogleFonts.workSans(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textSecondary,
                           height: 1.35,
                         ),
                       ),
@@ -121,14 +121,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       alignment: Alignment.centerLeft,
                       child: Text(
                         'Phone Number',
-                        style: GoogleFonts.cormorantGaramond(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF5D4E50),
+                        style: GoogleFonts.dmSans(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: AppDimensions.spaceL),
                     Row(
                       children: [
                         _CountryCodeDropdown(
@@ -146,13 +146,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: TextField(
                             controller: _phoneController,
                             keyboardType: TextInputType.phone,
+                            style: GoogleFonts.workSans(
+                              fontSize: 14,
+                              color: AppColors.textPrimary,
+                            ),
                             decoration: InputDecoration(
                               hintText: '201 555 0123',
-                              hintStyle: GoogleFonts.cormorantGaramond(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF6F5E60),
-                                height: 1.35,
+                              hintStyle: GoogleFonts.workSans(
+                                fontSize: 14,
+                                color: AppColors.mutedPink,
                               ),
                               filled: true,
                               fillColor: Colors.white,
@@ -162,7 +164,24 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(18),
-                                borderSide: BorderSide.none,
+                                borderSide: BorderSide(
+                                  color: AppColors.borderDivider,
+                                  width: 1.5,
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(18),
+                                borderSide: BorderSide(
+                                  color: AppColors.borderDivider,
+                                  width: 1.5,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(18),
+                                borderSide: BorderSide(
+                                  color: AppColors.primary,
+                                  width: 1.5,
+                                ),
                               ),
                             ),
                           ),
@@ -180,10 +199,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: () {},
                       child: Text(
                         'Continue with email instead',
-                        style: GoogleFonts.cormorantGaramond(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF5C4E50),
+                        style: GoogleFonts.workSans(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ),
@@ -212,10 +231,14 @@ class _CountryCodeDropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 70,
+      width: 90,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: AppColors.borderDivider,
+          width: 1.5,
+        ),
       ),
       child: DropdownButtonFormField<_CountryCodeItem>(
         value: value,
@@ -225,10 +248,10 @@ class _CountryCodeDropdown extends StatelessWidget {
           Icons.keyboard_arrow_down_rounded,
           color: Color(0xFF8B7B7D),
         ),
-        decoration: InputDecoration(
+        decoration: const InputDecoration(
           border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 14,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 10,
             vertical: 18,
           ),
         ),
@@ -237,12 +260,10 @@ class _CountryCodeDropdown extends StatelessWidget {
               (item) => DropdownMenuItem<_CountryCodeItem>(
                 value: item,
                 child: Text(
-                  '${item.code}',
-                  style: GoogleFonts.cormorantGaramond(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF6F5E60),
-                    height: 1.35,
+                  '${item.flag} ${item.code}',
+                  style: GoogleFonts.workSans(
+                    fontSize: 14,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),
@@ -254,8 +275,9 @@ class _CountryCodeDropdown extends StatelessWidget {
 }
 
 class _CountryCodeItem {
-  const _CountryCodeItem({required this.code});
+  const _CountryCodeItem({required this.flag, required this.code});
 
+  final String flag;
   final String code;
 }
 

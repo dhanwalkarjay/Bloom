@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/colors.dart';
+import '../../core/constants/dimensions.dart';
 import '../../core/constants/text_styles.dart';
 import '../../data/repositories/product_repository.dart';
 import '../../models/product_model.dart';
@@ -19,6 +21,20 @@ final bestsellersProvider = FutureProvider<List<Product>>((ref) async {
   return repository.getBestsellers();
 });
 
+final newArrivalsProvider = FutureProvider<List<Product>>((ref) async {
+  final repository = ref.watch(productRepositoryProvider);
+  final all = await repository.getAllProducts();
+  // Return first few non-lux products as new arrivals
+  return all.where((product) => !product.isLux).take(3).toList();
+});
+
+final seasonalFavoritesProvider = FutureProvider<List<Product>>((ref) async {
+  final repository = ref.watch(productRepositoryProvider);
+  final all = await repository.getAllProducts();
+  // Return another slice of non-lux products
+  return all.where((product) => !product.isLux).skip(3).take(3).toList();
+});
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -33,7 +49,8 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bestsellersAsync = ref.watch(bestsellersProvider);
-    final isLuxThemeActive = ref.watch(isLuxThemeActiveProvider);
+    final newArrivalsAsync = ref.watch(newArrivalsProvider);
+    final seasonalFavoritesAsync = ref.watch(seasonalFavoritesProvider);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -67,12 +84,12 @@ class HomeScreen extends ConsumerWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'Deliver To',
-                            style: AppTextStyles.body.copyWith(
-                              fontSize: 9,
-                              letterSpacing: 1.4,
-                              color: Colors.grey.shade600,
-                              fontWeight: FontWeight.w700,
+                            'DELIVER TO',
+                            style: GoogleFonts.dmSans(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.textSecondary,
+                              letterSpacing: 1.5,
                             ),
                           ),
                           Row(
@@ -80,16 +97,17 @@ class HomeScreen extends ConsumerWidget {
                             children: [
                               Text(
                                 'New York, NY',
-                                style: AppTextStyles.cardTitle.copyWith(
-                                  fontSize: 12,
-                                  color: const Color(0xFF2D2325),
+                                style: GoogleFonts.cormorantGaramond(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimary,
                                 ),
                               ),
-                              const SizedBox(width: 4),
+                              SizedBox(width: AppDimensions.spaceXS),
                               Icon(
                                 Icons.keyboard_arrow_down_rounded,
                                 size: 22,
-                                color: Colors.grey.shade700,
+                                color: AppColors.textSecondary,
                               ),
                             ],
                           ),
@@ -104,7 +122,7 @@ class HomeScreen extends ConsumerWidget {
                   icon: const Icon(
                     Icons.notifications_none_rounded,
                     size: 28,
-                    color: Color(0xFF5B4A4C),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -117,7 +135,7 @@ class HomeScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                 scrollDirection: Axis.horizontal,
                 itemCount: _occasions.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                separatorBuilder: (_, __) => SizedBox(width: AppDimensions.spaceM),
                 itemBuilder: (context, index) {
                   final occasion = _occasions[index];
                   final isSelected = occasion == 'Birthday';
@@ -130,12 +148,12 @@ class HomeScreen extends ConsumerWidget {
                         queryParameters: {'occasion': occasion},
                       );
                     },
-                    labelStyle: AppTextStyles.body.copyWith(
+                    labelStyle: GoogleFonts.workSans(
                       color: isSelected
                           ? Colors.white
-                          : const Color(0xFF5B4A4C),
-                      fontWeight: FontWeight.w700,
-                      fontSize: 10,
+                          : AppColors.textSecondary,
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                      fontSize: 14,
                     ),
                     selectedColor: AppColors.primary,
                     backgroundColor: const Color(0xFFF7E5E7),
@@ -157,7 +175,7 @@ class HomeScreen extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(AppDimensions.radiusXXL),
                 child: Stack(
                   children: [
                     AspectRatio(
@@ -184,31 +202,33 @@ class HomeScreen extends ConsumerWidget {
                       left: 20,
                       bottom: 22,
                       child: SizedBox(
-                        width: 220,
+                        width: 260,
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               'Spring Awakening Sale',
-                              style: AppTextStyles.screenTitle.copyWith(
+                              style: GoogleFonts.cormorantGaramond(
                                 color: Colors.white,
                                 fontSize: 20,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               'Save up to 30% on seasonal favorites',
-                              style: AppTextStyles.body.copyWith(
+                              style: GoogleFonts.workSans(
                                 color: Colors.white.withValues(alpha: 0.95),
-                                fontSize: 10,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                             const SizedBox(height: 14),
                             Container(
                               decoration: BoxDecoration(
                                 color: AppColors.primary,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(AppDimensions.radiusL),
                               ),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 22,
@@ -216,8 +236,10 @@ class HomeScreen extends ConsumerWidget {
                               ),
                               child: Text(
                                 'Shop Collection',
-                                style: AppTextStyles.button.copyWith(
-                                  fontSize: 12,
+                                style: GoogleFonts.workSans(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
@@ -261,20 +283,20 @@ class HomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'CURATED LUXURY',
-                              style: AppTextStyles.body.copyWith(
+                              style: GoogleFonts.dmSans(
                                 color: AppColors.luxAccent,
-                                fontSize: 9,
+                                fontSize: 10,
                                 letterSpacing: 2.2,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: AppDimensions.spaceS),
                             Text(
-                              'Discover LUX —\nCurated Luxury Blooms',
-                              style: AppTextStyles.screenTitle.copyWith(
+                              'Discover LUX — Premium Blooms',
+                              style: GoogleFonts.cormorantGaramond(
                                 color: Colors.white,
                                 fontSize: 18,
-                                height: 1.08,
+                                height: 1.2,
                               ),
                             ),
                           ],
@@ -302,6 +324,108 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
+          
+          // New Arrivals Section
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 26, 16, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SectionHeader(
+                      title: 'New Arrivals',
+                      onSeeAllTap: () {},
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: newArrivalsAsync.when(
+              data: (products) {
+                if (products.isEmpty) return const SizedBox(height: 10);
+                return SizedBox(
+                  height: 310,
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: products.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 14),
+                    itemBuilder: (context, index) {
+                      final product = products[index];
+                      return ProductCard(
+                        product: product,
+                        onTap: () {
+                          context.goNamed(
+                            'productDetail',
+                            pathParameters: {'id': product.id},
+                          );
+                        },
+                      );
+                    },
+                  ),
+                );
+              },
+              loading: () => const SizedBox(
+                height: 200,
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (err, stack) => SizedBox(height: AppDimensions.spaceXL),
+            ),
+          ),
+
+          // Seasonal Favorites Section
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 26, 16, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SectionHeader(
+                      title: 'Seasonal Favorites',
+                      onSeeAllTap: () {},
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: seasonalFavoritesAsync.when(
+              data: (products) {
+                if (products.isEmpty) return const SizedBox(height: 10);
+                return SizedBox(
+                  height: 310,
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: products.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 14),
+                    itemBuilder: (context, index) {
+                      final product = products[index];
+                      return ProductCard(
+                        product: product,
+                        onTap: () {
+                          context.goNamed(
+                            'productDetail',
+                            pathParameters: {'id': product.id},
+                          );
+                        },
+                      );
+                    },
+                  ),
+                );
+              },
+              loading: () => const SizedBox(
+                height: 200,
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (err, stack) => SizedBox(height: AppDimensions.spaceXL),
+            ),
+          ),
+
+          // Bestsellers Section
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 26, 16, 0),
@@ -321,7 +445,7 @@ class HomeScreen extends ConsumerWidget {
             child: bestsellersAsync.when(
               data: (products) {
                 if (products.isEmpty) {
-                  return const SizedBox(height: 20);
+                  return SizedBox(height: AppDimensions.spaceXL);
                 }
                 return SizedBox(
                   height: 310,
@@ -363,7 +487,7 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: 20)),
+          const SliverToBoxAdapter(child: SizedBox(height: AppDimensions.space4XL)),
         ],
       ),
     );

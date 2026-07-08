@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/colors.dart';
-import '../../core/constants/text_styles.dart';
+import '../../core/constants/dimensions.dart';
 import '../../data/repositories/product_repository.dart';
 import '../../models/product_model.dart';
 import '../../widgets/common/product_card.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key, this.occasion});
@@ -119,19 +119,23 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       Center(
                         child: Container(
                           width: 42,
-                          height: 4,
+                           height: 4,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE6D6D9),
+                            color: AppColors.sheetHandle,
                             borderRadius: BorderRadius.circular(999),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      SizedBox(height: AppDimensions.spaceXL),
                       Row(
                         children: [
                           Text(
                             'Filters',
-                            style: GoogleFonts.cormorantGaramond(fontSize: 20),
+                            style: GoogleFonts.cormorantGaramond(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                           const Spacer(),
                           TextButton(
@@ -143,24 +147,41 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                 sheetDeliverySpeed = _deliverySpeeds.first;
                               });
                             },
-                            child: const Text('Reset'),
+                            child: Text(
+                              'Reset',
+                              style: GoogleFonts.workSans(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 14),
-                      Text('Budget', style: AppTextStyles.sectionTitle),
-                      const SizedBox(height: 8),
+                      Text(
+                        'Budget',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      SizedBox(height: AppDimensions.spaceS),
                       Row(
                         children: [
                           Text(
                             '\$${_budgetMin.toStringAsFixed(0)}',
-                            style: AppTextStyles.body,
+                            style: GoogleFonts.workSans(
+                              fontSize: 14,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           const Spacer(),
                           Text(
                             'Up to \$${sheetBudget.toStringAsFixed(0)}',
-                            style: GoogleFonts.cormorantGaramond(
-                              fontWeight: FontWeight.w500,
+                            style: GoogleFonts.workSans(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
                               color: AppColors.primary,
                             ),
                           ),
@@ -172,14 +193,21 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         max: _budgetMax,
                         divisions: 23,
                         activeColor: AppColors.primary,
-                        inactiveColor: const Color(0xFFF2D8DD),
+                        inactiveColor: AppColors.sliderInactive,
                         onChanged: (value) {
                           setSheetState(() => sheetBudget = value);
                         },
                       ),
                       const SizedBox(height: 18),
-                      Text('Color', style: AppTextStyles.sectionTitle),
-                      const SizedBox(height: 12),
+                      Text(
+                        'Color',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      SizedBox(height: AppDimensions.spaceM),
                       Wrap(
                         spacing: 12,
                         runSpacing: 12,
@@ -202,7 +230,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                   width: selected ? 3 : 1,
                                   color: selected
                                       ? AppColors.primary
-                                      : const Color(0xFFE6D6D9),
+                                      : AppColors.sheetHandle,
                                 ),
                               ),
                               child: selected
@@ -217,15 +245,22 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         }).toList(),
                       ),
                       const SizedBox(height: 22),
-                      Text('Flower Type', style: AppTextStyles.sectionTitle),
-                      const SizedBox(height: 8),
+                      Text(
+                        'Flower Type',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      SizedBox(height: AppDimensions.spaceS),
                       ..._flowerTypes.map((type) {
                         return CheckboxListTile(
                           value: sheetFlowerTypes.contains(type),
                           onChanged: (selected) {
                             setSheetState(() {
                               if (selected ?? false) {
-                                sheetFlowerTypes.add(type);
+                                  sheetFlowerTypes.add(type);
                               } else {
                                 sheetFlowerTypes.remove(type);
                               }
@@ -234,12 +269,25 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           dense: true,
                           contentPadding: EdgeInsets.zero,
                           activeColor: AppColors.primary,
-                          title: Text(type, style: AppTextStyles.body),
+                          title: Text(
+                            type,
+                            style: GoogleFonts.workSans(
+                              fontSize: 14,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
                         );
                       }),
-                      const SizedBox(height: 12),
-                      Text('Delivery Speed', style: AppTextStyles.sectionTitle),
-                      const SizedBox(height: 8),
+                      SizedBox(height: AppDimensions.spaceM),
+                      Text(
+                        'Delivery Speed',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      SizedBox(height: AppDimensions.spaceS),
                       RadioGroup<String>(
                         groupValue: sheetDeliverySpeed,
                         onChanged: (value) {
@@ -254,12 +302,18 @@ class _CategoryScreenState extends State<CategoryScreen> {
                               dense: true,
                               contentPadding: EdgeInsets.zero,
                               activeColor: AppColors.primary,
-                              title: Text(speed, style: AppTextStyles.body),
+                              title: Text(
+                                speed,
+                                style: GoogleFonts.workSans(
+                                  fontSize: 14,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
                             );
                           }).toList(),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: AppDimensions.spaceL),
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton(
@@ -277,14 +331,18 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           },
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.primary,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            padding: EdgeInsets.symmetric(vertical: AppDimensions.spaceL),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(18),
                             ),
                           ),
                           child: Text(
                             'Apply Filters',
-                            style: AppTextStyles.button,
+                            style: GoogleFonts.cormorantGaramond(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
@@ -302,16 +360,16 @@ class _CategoryScreenState extends State<CategoryScreen> {
   Color _swatchColor(String color) {
     switch (color) {
       case 'Red':
-        return const Color(0xFFB9314F);
+        return AppColors.swatchRed;
       case 'Pink':
-        return const Color(0xFFEAB6C2);
+        return AppColors.swatchPink;
       case 'White':
-        return const Color(0xFFF8F5EF);
+        return AppColors.swatchWhite;
       case 'Yellow':
-        return const Color(0xFFF2C94C);
+        return AppColors.swatchYellow;
       case 'Mixed':
       default:
-        return const Color(0xFF9EC7B4);
+        return AppColors.swatchMixed;
     }
   }
 
@@ -348,9 +406,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
               _title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.screenTitle.copyWith(
-                fontSize: 17,
-                color: const Color(0xFF2F2427),
+              style: GoogleFonts.cormorantGaramond(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
               ),
             ),
             actions: [
@@ -363,7 +422,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   size: 25,
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: AppDimensions.spaceM),
             ],
           ),
           SliverPersistentHeader(
@@ -378,7 +437,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   ? 'Flower Type'
                   : '${_selectedFlowerTypes.length} Types',
               deliveryLabel: _deliverySpeed == _deliverySpeeds.first
-                  ? 'Delivery Speed'
+                  ? 'Delivery'
                   : _deliverySpeed,
             ),
           ),
@@ -398,7 +457,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   child: Center(
                     child: Text(
                       'Could not load flowers.',
-                      style: AppTextStyles.body.copyWith(color: Colors.grey),
+                      style: GoogleFonts.workSans(
+                        color: AppColors.textSecondary,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                 );
@@ -410,13 +472,35 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   hasScrollBody: false,
                   child: Center(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Text(
-                        'No arrangements match these filters.',
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.cormorantGaramond(
-                          color: Colors.grey.shade700,
-                        ),
+                      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.space3XL),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.filter_list_off_rounded,
+                            size: 48,
+                            color: AppColors.primary.withValues(alpha: 0.5),
+                          ),
+                          const SizedBox(height: AppDimensions.spaceL),
+                          Text(
+                            'No arrangements match these filters',
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.cormorantGaramond(
+                              color: AppColors.textPrimary,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: AppDimensions.spaceXS),
+                          Text(
+                            'Try modifying your budget, color, or delivery choices.',
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.workSans(
+                              color: AppColors.textSecondary,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -430,7 +514,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     crossAxisCount: 2,
                     mainAxisSpacing: 16,
                     crossAxisSpacing: 14,
-                    mainAxisExtent: 304,
+                    mainAxisExtent: 260,
                   ),
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final product = products[index];
@@ -463,14 +547,15 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppDimensions.radiusL),
                   ),
                 ),
                 child: Text(
                   'Load More Arrangements',
-                  style: AppTextStyles.button.copyWith(
+                  style: GoogleFonts.cormorantGaramond(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -518,7 +603,7 @@ class _QuickFiltersHeaderDelegate extends SliverPersistentHeaderDelegate {
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           scrollDirection: Axis.horizontal,
           itemCount: 4,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          separatorBuilder: (_, _) => SizedBox(width: AppDimensions.spaceM),
           itemBuilder: (context, index) {
             final labels = [
               budgetLabel,
@@ -526,13 +611,14 @@ class _QuickFiltersHeaderDelegate extends SliverPersistentHeaderDelegate {
               flowerTypeLabel,
               deliveryLabel,
             ];
+            final selected =
+                index == 0 && budgetLabel != 'Budget' ||
+                index == 1 && colorLabel != 'Color' ||
+                index == 2 && flowerTypeLabel != 'Flower Type' ||
+                index == 3 && deliveryLabel != 'Delivery';
             return _FilterChipButton(
               label: labels[index],
-              selected:
-                  index == 0 && budgetLabel != 'Budget' ||
-                  index == 1 && colorLabel != 'Color' ||
-                  index == 2 && flowerTypeLabel != 'Flower Type' ||
-                  index == 3 && deliveryLabel != 'Delivery Speed',
+              selected: selected,
               onTap: onChipTap,
             );
           },
@@ -567,41 +653,63 @@ class _FilterChipButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(999),
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minWidth: 118),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        constraints: const BoxConstraints(minWidth: 100),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFB9F0C8) : const Color(0xFFFFE9ED),
+          color: selected ? AppColors.lightGreen : AppColors.lightPinkBackground,
+          border: Border.all(
+            color: selected ? AppColors.secondary : AppColors.borderDivider,
+            width: 1,
+          ),
           borderRadius: BorderRadius.circular(999),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.cormorantGaramond(
+                style: GoogleFonts.dmSans(
                   color: selected
-                      ? const Color(0xFF40714E)
-                      : const Color(0xFF614C51),
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.2,
-                  fontSize: 9,
+                      ? AppColors.secondary
+                      : AppColors.textSecondary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
                 ),
               ),
             ),
-            const SizedBox(width: 4),
+            SizedBox(width: AppDimensions.spaceXS),
             Icon(
               Icons.keyboard_arrow_down_rounded,
-              size: 18,
+              size: 16,
               color: selected
-                  ? const Color(0xFF40714E)
-                  : const Color(0xFF614C51),
+                  ? AppColors.secondary
+                  : AppColors.textSecondary,
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+class RadioGroup<T> extends StatelessWidget {
+  const RadioGroup({
+    super.key,
+    required this.groupValue,
+    required this.onChanged,
+    required this.child,
+  });
+
+  final T groupValue;
+  final ValueChanged<T?> onChanged;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return child;
   }
 }

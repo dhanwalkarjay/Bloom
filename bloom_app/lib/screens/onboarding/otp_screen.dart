@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/colors.dart';
-import '../../core/constants/text_styles.dart';
+import '../../core/constants/dimensions.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/common/primary_button.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class OtpScreen extends ConsumerStatefulWidget {
   const OtpScreen({super.key, required this.phoneNumber});
@@ -181,7 +181,13 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                   child: Row(
                     children: [
                       IconButton(
-                        onPressed: () => context.pop(),
+                        onPressed: () {
+          if (context.canPop()) {
+            context.pop();
+          } else {
+            context.go('/home');
+          }
+        },
                         icon: const Icon(Icons.arrow_back_ios_new_rounded),
                       ),
                       const Spacer(),
@@ -197,28 +203,37 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppDimensions.spaceS),
+                        Text(
+                          'SECURE VERIFICATION',
+                          style: GoogleFonts.dmSans(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textSecondary,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                        SizedBox(height: AppDimensions.spaceXXL),
                         Text(
                           'Verify your number',
                           textAlign: TextAlign.center,
                           style: GoogleFonts.cormorantGaramond(
-                            fontSize: 34,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF221A1B),
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: AppDimensions.spaceM),
                         Text(
-                          'Enter the code sent to ${widget.phoneNumber}',
+                          "We've sent a 6-digit code to ${widget.phoneNumber}",
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.cormorantGaramond(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF6F5E60),
+                          style: GoogleFonts.workSans(
+                            fontSize: 14,
+                            color: AppColors.textSecondary,
                             height: 1.4,
                           ),
                         ),
@@ -226,89 +241,108 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: List.generate(6, (index) {
-                            return SizedBox(
-                              width: 38,
-                              child: RawKeyboardListener(
-                                focusNode: FocusNode(),
-                                onKey: (event) =>
-                                    _handleBackspace(index, event),
-                                child: TextField(
-                                  controller: _controllers[index],
-                                  focusNode: _focusNodes[index],
-                                  keyboardType: TextInputType.number,
-                                  textAlign: TextAlign.center,
-                                  maxLength: 1,
-                                  style: AppTextStyles.screenTitle.copyWith(
-                                    fontSize: 22,
-                                    color: const Color(0xFF24191A),
+                            return Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 3),
+                                child: SizedBox(
+                                  height: 56,
+                                  child: RawKeyboardListener(
+                                    focusNode: FocusNode(),
+                                    onKey: (event) =>
+                                        _handleBackspace(index, event),
+                                    child: TextField(
+                                      controller: _controllers[index],
+                                      focusNode: _focusNodes[index],
+                                      keyboardType: TextInputType.number,
+                                      textAlign: TextAlign.center,
+                                      maxLength: 1,
+                                      style: GoogleFonts.cormorantGaramond(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.textPrimary,
+                                      ),
+                                      decoration: InputDecoration(
+                                        counterText: '',
+                                        filled: true,
+                                        fillColor: Colors.white,
+                                        contentPadding: const EdgeInsets.symmetric(
+                                          vertical: 12,
+                                        ),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(14),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.borderDivider,
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(14),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.borderDivider,
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(14),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.primary,
+                                            width: 1.8,
+                                          ),
+                                        ),
+                                      ),
+                                      onChanged: (value) {
+                                        if (value.isNotEmpty) {
+                                          _handleDigitChanged(index, value);
+                                        }
+                                      },
+                                    ),
                                   ),
-                                  decoration: InputDecoration(
-                                    counterText: '',
-                                    filled: true,
-                                    fillColor: Colors.white.withValues(
-                                      alpha: 0.92,
-                                    ),
-                                    contentPadding: const EdgeInsets.symmetric(
-                                      vertical: 16,
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                      borderSide: const BorderSide(
-                                        color: Color(0xFFD8C4C7),
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                      borderSide: const BorderSide(
-                                        color: Color(0xFFD8C4C7),
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                      borderSide: const BorderSide(
-                                        color: AppColors.primary,
-                                        width: 1.8,
-                                      ),
-                                    ),
-                                  ),
-                                  onChanged: (value) {
-                                    if (value.isNotEmpty) {
-                                      _handleDigitChanged(index, value);
-                                    }
-                                  },
                                 ),
                               ),
                             );
                           }),
                         ),
-                        const SizedBox(height: 20),
-                        TextButton(
-                          onPressed: _secondsRemaining == 0 && !_isResending
-                              ? _resendCode
-                              : null,
-                          child: Text(
-                            _secondsRemaining > 0
-                                ? 'Resend code in $_secondsRemaining s'
-                                : 'Resend code',
-                            style: GoogleFonts.cormorantGaramond(
-                              fontSize: 16,
-                              color: _secondsRemaining > 0
-                                  ? const Color(0xFF756162)
-                                  : const Color.fromARGB(255, 236, 81, 107),
-                              fontWeight: FontWeight.w600,
+                        SizedBox(height: AppDimensions.space3XL),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              "Didn't receive the code? ",
+                              style: GoogleFonts.workSans(
+                                fontSize: 14,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
-                          ),
+                            TextButton(
+                              onPressed: _secondsRemaining == 0 && !_isResending
+                                  ? _resendCode
+                                  : null,
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                                minimumSize: Size.zero,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              child: Text(
+                                _secondsRemaining > 0
+                                    ? 'Resend in ${_secondsRemaining}s'
+                                    : 'Resend',
+                                style: GoogleFonts.workSans(
+                                  fontSize: 14,
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 24),
-                        const SizedBox(height: 120),
+                        const SizedBox(height: 64),
                         PrimaryButton(
-                          label: 'Verify',
+                          label: 'Verify & Continue',
                           isLoading: _isVerifying,
                           onPressed: _verifyCode,
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppDimensions.spaceXXL),
                       ],
                     ),
                   ),
@@ -318,21 +352,6 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _BloomWordMark extends StatelessWidget {
-  const _BloomWordMark({required this.width});
-
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/bloom_logo.png',
-      width: width,
-      fit: BoxFit.contain,
     );
   }
 }

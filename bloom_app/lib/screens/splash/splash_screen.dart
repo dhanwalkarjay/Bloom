@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/colors.dart';
-import '../../core/constants/text_styles.dart';
+import '../../core/constants/dimensions.dart';
 import '../../widgets/common/primary_button.dart';
 
 /// Splash / onboarding screen.
@@ -147,26 +147,26 @@ class _SplashScreenState extends State<SplashScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppDimensions.spaceXXL),
                         Text(
                           'Welcome to Bloom',
                           style: GoogleFonts.cormorantGaramond(
-                            fontSize: 23,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFF2D2325),
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppDimensions.spaceS),
                         Text(
                           "Let's personalize your floral experience.",
-                          style: GoogleFonts.cormorantGaramond(
-                            fontSize: 10,
-                            color: const Color(0xFF7C6768),
+                          style: GoogleFonts.workSans(
+                            fontSize: 14,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 28),
                         _DropdownField(
-                          label: 'SELECT COUNTRY',
+                          label: 'Select Country',
                           value: _selectedCountry,
                           icon: Icons.public_rounded,
                           items: _countries,
@@ -177,7 +177,7 @@ class _SplashScreenState extends State<SplashScreen> {
                         ),
                         const SizedBox(height: 18),
                         _DropdownField(
-                          label: 'SELECT LANGUAGE',
+                          label: 'Preferred Language',
                           value: _selectedLanguage,
                           icon: Icons.language_rounded,
                           items: _languages,
@@ -191,22 +191,22 @@ class _SplashScreenState extends State<SplashScreen> {
                           label: 'Continue',
                           onPressed: () => context.goNamed('login'),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: AppDimensions.spaceL),
                         Center(
                           child: Text.rich(
                             TextSpan(
                               text: 'By continuing, you agree to our ',
-                              style: GoogleFonts.cormorantGaramond(
-                                color: const Color(0xFF8D7A7B),
-                                fontSize: 9,
+                              style: GoogleFonts.workSans(
+                                color: AppColors.mutedRed,
+                                fontSize: 14,
                               ),
                               children: [
                                 TextSpan(
                                   text: 'Terms of Service',
-                                  style: GoogleFonts.cormorantGaramond(
+                                  style: GoogleFonts.workSans(
                                     color: AppColors.primary,
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
                                     decoration: TextDecoration.underline,
                                   ),
                                 ),
@@ -294,14 +294,14 @@ class _CollapsingLogoHeaderDelegate extends SliverPersistentHeaderDelegate {
                 ),
               ),
               if (taglineOpacity > 0) ...[
-                const SizedBox(height: 8),
+                SizedBox(height: AppDimensions.spaceS),
                 Opacity(
                   opacity: taglineOpacity,
                   child: Text(
                     'Fresh Flowers, Everywhere',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.cormorantGaramond(
-                      fontSize: 22,
+                      fontSize: 20,
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF4A3A3B),
                     ),
@@ -309,7 +309,7 @@ class _CollapsingLogoHeaderDelegate extends SliverPersistentHeaderDelegate {
                 ),
               ],
               if (subtitleOpacity > 0) ...[
-                const SizedBox(height: 4),
+                SizedBox(height: AppDimensions.spaceXS),
                 Opacity(
                   opacity: subtitleOpacity,
                   child: Text(
@@ -360,19 +360,18 @@ class _DropdownField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.cormorantGaramond(
-            fontSize: 10,
+          style: GoogleFonts.dmSans(
+            fontSize: 12,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF6A585A),
-            letterSpacing: 0.8,
+            color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(height: 10),
         Container(
           decoration: BoxDecoration(
             color: const Color(0xFFFDF2F2),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFF0D9DA), width: 1.5),
+            borderRadius: BorderRadius.circular(AppDimensions.radiusL),
+            border: Border.all(color: AppColors.borderDivider, width: 1.5),
           ),
           child: DropdownButtonFormField<String>(
             initialValue: value,
@@ -392,8 +391,16 @@ class _DropdownField extends StatelessWidget {
             dropdownColor: Colors.white,
             items: items
                 .map(
-                  (item) =>
-                      DropdownMenuItem<String>(value: item, child: Text(item)),
+                  (item) => DropdownMenuItem<String>(
+                    value: item,
+                    child: Text(
+                      item,
+                      style: GoogleFonts.workSans(
+                        fontSize: 14,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  ),
                 )
                 .toList(),
           ),

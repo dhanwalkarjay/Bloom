@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/colors.dart';
+import '../../providers/theme_provider.dart';
 
-class CustomBottomNavBar extends StatelessWidget {
+class CustomBottomNavBar extends ConsumerWidget {
   const CustomBottomNavBar({super.key, required this.currentIndex});
 
   final int currentIndex;
@@ -25,10 +27,15 @@ class CustomBottomNavBar extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isLux = ref.watch(isLuxThemeActiveProvider);
+    final navBarColor = isLux ? AppColors.luxBackground : Colors.white;
+    final activeTextColor = isLux ? AppColors.luxAccent : AppColors.primary;
+    final inactiveTextColor = isLux ? Colors.white60 : Colors.grey.shade500;
+
     return Material(
       elevation: 12,
-      color: Colors.white,
+      color: navBarColor,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -36,13 +43,8 @@ class CustomBottomNavBar extends StatelessWidget {
           child: Row(
             children: List.generate(5, (index) {
               final isActive = currentIndex == index;
-              final isLuxTab = index == 1;
-              final activeColor = isLuxTab
-                  ? AppColors.luxAccent
-                  : AppColors.primary;
-              final inactiveColor = isLuxTab
-                  ? AppColors.luxAccent
-                  : Colors.grey.shade500;
+              final activeColor = activeTextColor;
+              final inactiveColor = inactiveTextColor;
 
               final items = [
                 ('Home', Icons.local_florist_outlined, Icons.local_florist),
@@ -57,7 +59,15 @@ class CustomBottomNavBar extends StatelessWidget {
               return Expanded(
                 child: InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () => context.go(_locationForIndex(index)),
+                  onTap: () {
+                    // Update theme provider based on tapped tab
+                    if (index == 1) {
+                      ref.read(isLuxThemeActiveProvider.notifier).state = true;
+                    } else {
+                      ref.read(isLuxThemeActiveProvider.notifier).state = false;
+                    }
+                    context.go(_locationForIndex(index));
+                  },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Column(

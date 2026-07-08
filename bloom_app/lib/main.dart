@@ -2,30 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/routing/app_router.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/lux_theme.dart';
+import 'providers/theme_provider.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isLuxTheme = ref.watch(isLuxThemeActiveProvider);
+
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Bloom',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5D4037)),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5D4037),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: isLuxTheme ? luxTheme : lightTheme,
       routerConfig: appRouter,
     );
   }

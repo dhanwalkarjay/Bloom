@@ -6,6 +6,23 @@ import '../../screens/home/home_screen.dart';
 import '../../screens/onboarding/login_screen.dart';
 import '../../screens/onboarding/otp_screen.dart';
 import '../../screens/splash/splash_screen.dart';
+import '../../screens/lux/lux_landing_screen.dart';
+import '../../screens/product_detail/product_detail_screen.dart';
+import '../../screens/bouquet_builder/bouquet_builder_screen.dart';
+import '../../screens/cart/cart_screen.dart';
+import '../../screens/addons/addons_screen.dart';
+import '../../screens/address/address_select_screen.dart';
+import '../../screens/delivery_slot/delivery_slot_screen.dart';
+import '../../screens/payment/payment_screen.dart';
+import '../../screens/order_confirmation/order_confirmation_screen.dart';
+import '../../screens/order_tracking/order_tracking_screen.dart';
+import '../../screens/order_history/order_history_screen.dart';
+import '../../screens/profile/profile_screen.dart';
+import '../../screens/support/support_screen.dart';
+import '../../screens/reviews/reviews_screen.dart';
+import '../../screens/florist/florist_dashboard_screen.dart';
+import '../../screens/florist/florist_inventory_screen.dart';
+import '../../screens/admin/admin_dashboard_screen.dart';
 import '../../widgets/common/bottom_nav_bar.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -46,8 +63,7 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/lux-landing',
           name: 'luxLanding',
-          builder: (context, state) =>
-              const PlaceholderRouteScreen(routeName: 'luxLanding'),
+          builder: (context, state) => const LuxLandingScreen(),
         ),
         GoRoute(
           path: '/category',
@@ -68,100 +84,87 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/order-history',
           name: 'orderHistory',
-          builder: (context, state) =>
-              const PlaceholderRouteScreen(routeName: 'orderHistory'),
+          builder: (context, state) => const OrderHistoryScreen(),
         ),
         GoRoute(
           path: '/profile',
           name: 'profile',
-          builder: (context, state) =>
-              const PlaceholderRouteScreen(routeName: 'profile'),
+          builder: (context, state) => const ProfileScreen(),
         ),
       ],
     ),
     GoRoute(
       path: '/product-detail/:id',
       name: 'productDetail',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'productDetail'),
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        return ProductDetailScreen(id: id);
+      },
     ),
     GoRoute(
       path: '/bouquet-builder',
       name: 'bouquetBuilder',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'bouquetBuilder'),
+      builder: (context, state) => const BouquetBuilderScreen(),
     ),
     GoRoute(
       path: '/addons',
       name: 'addons',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'addons'),
+      builder: (context, state) => const AddonsScreen(),
     ),
     GoRoute(
       path: '/cart',
       name: 'cart',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'cart'),
+      builder: (context, state) => const CartScreen(),
     ),
     GoRoute(
       path: '/address-select',
       name: 'addressSelect',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'addressSelect'),
+      builder: (context, state) => const AddressSelectScreen(),
     ),
     GoRoute(
       path: '/delivery-slot',
       name: 'deliverySlot',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'deliverySlot'),
+      builder: (context, state) => const DeliverySlotScreen(),
     ),
     GoRoute(
       path: '/payment',
       name: 'payment',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'payment'),
+      builder: (context, state) => const PaymentScreen(),
     ),
     GoRoute(
       path: '/order-confirmation',
       name: 'orderConfirmation',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'orderConfirmation'),
+      builder: (context, state) => const OrderConfirmationScreen(),
     ),
     GoRoute(
       path: '/order-tracking',
       name: 'orderTracking',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'orderTracking'),
+      builder: (context, state) => const OrderTrackingScreen(),
     ),
     GoRoute(
       path: '/support',
       name: 'support',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'support'),
+      builder: (context, state) => const SupportScreen(),
     ),
     GoRoute(
       path: '/reviews',
       name: 'reviews',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'reviews'),
+      builder: (context, state) => const ReviewsScreen(),
     ),
     GoRoute(
       path: '/florist-dashboard',
       name: 'floristDashboard',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'floristDashboard'),
+      builder: (context, state) => const FloristDashboardScreen(),
     ),
     GoRoute(
       path: '/florist-inventory',
       name: 'floristInventory',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'floristInventory'),
+      builder: (context, state) => const FloristInventoryScreen(),
     ),
     GoRoute(
       path: '/admin-dashboard',
       name: 'adminDashboard',
-      builder: (context, state) =>
-          const PlaceholderRouteScreen(routeName: 'adminDashboard'),
+      builder: (context, state) => const AdminDashboardScreen(),
     ),
   ],
 );
