@@ -1,0 +1,118 @@
+import '../../models/product_model.dart';
+
+const List<Product> mockLuxProducts = [
+  Product(
+    id: 'lx001',
+    title: 'Imported Peony Luxe Dome',
+    description:
+        'Premium imported peonies in a sculpted dome with ribboned finishing and premium wrap.',
+    category: 'Lux Bouquets',
+    occasionTags: ['Anniversary', 'Birthday'],
+    colorTags: ['Pink', 'Mixed'],
+    price: 420.0,
+    currency: 'USD',
+    isLux: true,
+    designerNote:
+        'Designed for statement gifting with large focal blooms and airy negative space.',
+    images: ['https://picsum.photos/seed/bloom-lx001/900/900'],
+    stockCount: 4,
+    rating: 4.9,
+    reviewCount: 31,
+    isBestseller: false,
+  ),
+  Product(
+    id: 'lx002',
+    title: 'Grand White Orchid Cascade',
+    description:
+        'A cascading orchid arrangement with premium stems and layered texture for luxury interiors.',
+    category: 'Designer Arrangements',
+    occasionTags: ['Congratulations', 'Just Because'],
+    colorTags: ['White'],
+    price: 560.0,
+    currency: 'USD',
+    isLux: true,
+    designerNote:
+        'Tall silhouette with architectural lines, ideal for receptions and formal gifting.',
+    images: ['https://picsum.photos/seed/bloom-lx002/900/900'],
+    stockCount: 3,
+    rating: 4.8,
+    reviewCount: 24,
+    isBestseller: true,
+  ),
+  Product(
+    id: 'lx003',
+    title: 'Rosé Garden Signature Box',
+    description:
+        'An elevated boxed arrangement of blush roses, peonies, and seasonal luxury accents.',
+    category: 'Designer Arrangements',
+    occasionTags: ['Birthday', 'Anniversary'],
+    colorTags: ['Pink', 'Mixed'],
+    price: 495.0,
+    currency: 'USD',
+    isLux: true,
+    designerNote:
+        'Best for gifting moments where presentation matters as much as the flowers themselves.',
+    images: ['https://picsum.photos/seed/bloom-lx003/900/900'],
+    stockCount: 5,
+    rating: 4.9,
+    reviewCount: 28,
+    isBestseller: false,
+  ),
+  Product(
+    id: 'lx004',
+    title: 'Artisan Flower Wall Panel',
+    description:
+        'A premium floral wall with layered blooms for event backdrops, entry moments, and photo setups.',
+    category: 'Flower Walls',
+    occasionTags: ['Congratulations', 'Birthday'],
+    colorTags: ['Mixed'],
+    price: 1200.0,
+    currency: 'USD',
+    isLux: true,
+    designerNote:
+        'Event-scale installation with dense bloom coverage and balanced color blocking.',
+    images: ['https://picsum.photos/seed/bloom-lx004/900/900'],
+    stockCount: 2,
+    rating: 5.0,
+    reviewCount: 9,
+    isBestseller: true,
+  ),
+  Product(
+    id: 'lx005',
+    title: 'Champagne Orchid Centerpiece',
+    description:
+        'A refined centerpiece with imported orchids and sculptural foliage for luxury dining.',
+    category: 'Centerpieces',
+    occasionTags: ['Anniversary', 'Just Because'],
+    colorTags: ['White', 'Mixed'],
+    price: 310.0,
+    currency: 'USD',
+    isLux: true,
+    designerNote:
+        'Low-profile arrangement designed to preserve sight lines across the table.',
+    images: ['https://picsum.photos/seed/bloom-lx005/900/900'],
+    stockCount: 6,
+    rating: 4.7,
+    reviewCount: 19,
+    isBestseller: false,
+  ),
+  Product(
+    id: 'lx006',
+    title: 'Signature Luxury Mixed Bloom Tower',
+    description:
+        'A statement tower of premium mixed blooms with roses, peonies, orchids, and sculpted greens.',
+    category: 'Designer Arrangements',
+    occasionTags: ['Congratulations', 'Sympathy'],
+    colorTags: ['Red', 'White', 'Pink', 'Mixed'],
+    price: 780.0,
+    currency: 'USD',
+    isLux: true,
+    designerNote:
+        'Created for premium delivery moments where scale and craftsmanship should feel unmistakable.',
+    images: ['https://picsum.photos/seed/bloom-lx006/900/900'],
+    stockCount: 3,
+    rating: 4.9,
+    reviewCount: 22,
+    isBestseller: false,
+  ),
+];
